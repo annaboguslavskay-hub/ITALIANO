@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Verbi irregolari — presente indicativo</title>
+<style>
+  :root{
+    --paper: #EFE7D3;
+    --paper-dark: #E3D8BC;
+    --ink: #1C3144;
+    --ink-soft: #4A5D6E;
+    --amber: #D98E2B;
+    --coral: #C4453B;
+    --green: #4C7A52;
+    --card-back: #1C3144;
+    --card-back-2: #274461;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Iowan Old Style','Palatino Linotype',Georgia,serif;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(255,255,255,0.35), transparent 40%),
+      var(--paper);
+    color:var(--ink);
+    padding:32px 20px 60px;
+  }
+  .wrap{max-width:1100px;margin:0 auto;}
+  header{
+    text-align:center;
+    margin-bottom:28px;
+  }
+  h1{
+    font-family:Georgia, 'Times New Roman', serif;
+    font-style:italic;
+    font-weight:700;
+    font-size:clamp(28px,4vw,42px);
+    margin:0 0 6px;
+    letter-spacing:0.5px;
+    color:var(--ink);
+  }
+  h1 span{color:var(--coral);}
+  .subtitle{
+    font-family:'Courier New',monospace;
+    font-size:13px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .bar{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    align-items:center;
+    justify-content:center;
+    margin:22px 0 30px;
+    font-family:'Courier New',monospace;
+  }
+  button{
+    cursor:pointer;
+    border:none;
+    font-family:'Courier New',monospace;
+    font-size:14px;
+    letter-spacing:0.5px;
+    padding:10px 18px;
+    border-radius:3px;
+    text-transform:uppercase;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  button:active{transform:translateY(1px);}
+  .btn-main{
+    background:var(--ink);
+    color:var(--paper);
+    box-shadow:3px 3px 0 var(--amber);
+  }
+  .btn-main:hover{box-shadow:4px 4px 0 var(--amber);}
+  .stat{
+    font-size:13px;
+    padding:8px 14px;
+    background:var(--paper-dark);
+    border:1px solid var(--ink-soft);
+    border-radius:3px;
+    color:var(--ink);
+  }
+  .stat b{color:var(--coral);}
+  .progress-track{
+    max-width:1100px;
+    margin:0 auto 26px;
+    height:6px;
+    background:var(--paper-dark);
+    border-radius:4px;
+    overflow:hidden;
+    border:1px solid var(--ink-soft);
+  }
+  .progress-fill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,var(--amber),var(--coral));
+    transition:width .3s ease;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+    gap:18px;
+  }
+  .card-slot{
+    perspective:1000px;
+    height:160px;
+  }
+  .card{
+    position:relative;
+    width:100%;
+    height:100%;
+    transform-style:preserve-3d;
+    transition:transform .5s cubic-bezier(.2,.8,.2,1);
+    cursor:pointer;
+  }
+  .card.flipped{transform:rotateY(180deg);}
+  .face{
+    position:absolute;
+    inset:0;
+    backface-visibility:hidden;
+    border-radius:6px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:14px;
+    text-align:center;
+  }
+  .front{
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 10px),
+      linear-gradient(160deg,var(--card-back),var(--card-back-2));
+    color:var(--paper);
+    box-shadow:0 4px 10px rgba(0,0,0,0.18);
+    border:1px solid rgba(255,255,255,0.08);
+  }
+  .front .pronoun{
+    font-family:'Courier New',monospace;
+    font-size:11px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--amber);
+    margin-bottom:10px;
+  }
+  .front .infinitive{
+    font-family:Georgia, serif;
+    font-style:italic;
+    font-size:26px;
+    font-weight:700;
+  }
+  .front .hint{
+    margin-top:14px;
+    font-size:10px;
+    font-family:'Courier New',monospace;
+    letter-spacing:1px;
+    color:rgba(239,231,211,0.55);
+  }
+  .back{
+    transform:rotateY(180deg);
+    background:var(--paper);
+    border:2px solid var(--ink);
+    box-shadow:0 4px 10px rgba(0,0,0,0.15);
+  }
+  .back .answer{
+    font-family:'Courier New',monospace;
+    font-size:22px;
+    font-weight:700;
+    color:var(--ink);
+    letter-spacing:0.5px;
+    margin-bottom:14px;
+    border-bottom:2px dotted var(--ink-soft);
+    padding-bottom:8px;
+  }
+  .back .judge{
+    display:flex;
+    gap:8px;
+  }
+  .judge button{
+    padding:6px 12px;
+    font-size:12px;
+  }
+  .judge .yes{background:var(--green);color:var(--paper);box-shadow:2px 2px 0 rgba(0,0,0,0.15);}
+  .judge .no{background:var(--coral);color:var(--paper);box-shadow:2px 2px 0 rgba(0,0,0,0.15);}
+  .stamp{
+    position:absolute;
+    top:8px;
+    right:8px;
+    font-family:'Courier New',monospace;
+    font-size:22px;
+    opacity:0;
+    transform:rotate(-12deg) scale(0.6);
+    transition:opacity .2s ease, transform .2s ease;
+  }
+  .card-slot.marked-yes .stamp{opacity:1;transform:rotate(-12deg) scale(1);color:var(--green);}
+  .card-slot.marked-no .stamp{opacity:1;transform:rotate(-12deg) scale(1);color:var(--coral);}
+  footer{
+    text-align:center;
+    margin-top:36px;
+    font-family:'Courier New',monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    letter-spacing:0.5px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Verbi <span>irregolari</span></h1>
+    <div class="subtitle">presente indicativo · 30 карточек</div>
+  </header>
+
+  <div class="bar">
+    <button class="btn-main" id="shuffleBtn">⟲ перемешать</button>
+    <button class="btn-main" id="resetBtn">✕ сбросить счёт</button>
+    <div class="stat">Знаю: <b id="yesCount">0</b></div>
+    <div class="stat">Не знаю: <b id="noCount">0</b></div>
+    <div class="stat">Осталось: <b id="leftCount">30</b></div>
+  </div>
+
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>нажми на карточку → появится правильная форма → отметь, знал ты её или нет</footer>
+</div>
+
+<script>
+const verbs = [
+  {inf:"spendere", pron:"voi", form:"spendete"},
+  {inf:"scendere", pron:"loro", form:"scendono"},
+  {inf:"venire", pron:"noi", form:"veniamo"},
+  {inf:"andare", pron:"io", form:"vado"},
+  {inf:"stare", pron:"tu", form:"stai"},
+  {inf:"dare", pron:"lui/lei", form:"dà"},
+  {inf:"fare", pron:"noi", form:"facciamo"},
+  {inf:"dire", pron:"voi", form:"dite"},
+  {inf:"uscire", pron:"loro", form:"escono"},
+  {inf:"bere", pron:"io", form:"bevo"},
+  {inf:"potere", pron:"tu", form:"puoi"},
+  {inf:"dovere", pron:"lui/lei", form:"deve"},
+  {inf:"volere", pron:"noi", form:"vogliamo"},
+  {inf:"sapere", pron:"voi", form:"sapete"},
+  {inf:"rimanere", pron:"loro", form:"rimangono"},
+  {inf:"tenere", pron:"io", form:"tengo"},
+  {inf:"salire", pron:"tu", form:"sali"},
+  {inf:"scegliere", pron:"lui/lei", form:"sceglie"},
+  {inf:"spegnere", pron:"noi", form:"spegniamo"},
+  {inf:"porre", pron:"voi", form:"ponete"},
+  {inf:"tradurre", pron:"loro", form:"traducono"},
+  {inf:"condurre", pron:"io", form:"conduco"},
+  {inf:"proporre", pron:"tu", form:"proponi"},
+  {inf:"piacere", pron:"lui/lei", form:"piace"},
+  {inf:"sedersi", pron:"noi", form:"ci sediamo"},
+  {inf:"morire", pron:"voi", form:"morite"},
+  {inf:"udire", pron:"loro", form:"odono"},
+  {inf:"riuscire", pron:"io", form:"riesco"},
+  {inf:"apparire", pron:"tu", form:"appari"},
+  {inf:"distinguere", pron:"lui/lei", form:"distingue"}
+];
+
+let state = verbs.map((v,i)=>({...v, id:i, mark:null}));
+const grid = document.getElementById('grid');
+
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+
+function render(){
+  grid.innerHTML = '';
+  state.forEach(v=>{
+    const slot = document.createElement('div');
+    slot.className = 'card-slot' + (v.mark==='yes' ? ' marked-yes' : v.mark==='no' ? ' marked-no' : '');
+    slot.innerHTML = `
+      <div class="card" data-id="${v.id}">
+        <div class="face front">
+          <div class="pronoun">${v.pron}</div>
+          <div class="infinitive">${v.inf}</div>
+          <div class="hint">нажми</div>
+        </div>
+        <div class="face back">
+          <div class="answer">${v.pron} ${v.form}</div>
+          <div class="judge">
+            <button class="yes" data-id="${v.id}">✓ знал</button>
+            <button class="no" data-id="${v.id}">✗ не знал</button>
+          </div>
+        </div>
+      </div>
+      <div class="stamp">${v.mark==='yes' ? '✓' : v.mark==='no' ? '✗' : ''}</div>
+    `;
+    grid.appendChild(slot);
+  });
+  attachEvents();
+  updateStats();
+}
+
+function attachEvents(){
+  document.querySelectorAll('.card').forEach(card=>{
+    card.addEventListener('click', (e)=>{
+      if(e.target.tagName === 'BUTTON') return;
+      card.classList.toggle('flipped');
+    });
+  });
+  document.querySelectorAll('.judge button').forEach(btn=>{
+    btn.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      const id = parseInt(btn.dataset.id);
+      const v = state.find(s=>s.id===id);
+      v.mark = btn.classList.contains('yes') ? 'yes' : 'no';
+      render();
+    });
+  });
+}
+
+function updateStats(){
+  const yes = state.filter(v=>v.mark==='yes').length;
+  const no = state.filter(v=>v.mark==='no').length;
+  const left = state.length - yes - no;
+  document.getElementById('yesCount').textContent = yes;
+  document.getElementById('noCount').textContent = no;
+  document.getElementById('leftCount').textContent = left;
+  document.getElementById('progressFill').style.width = ((yes+no)/state.length*100) + '%';
+}
+
+document.getElementById('shuffleBtn').addEventListener('click', ()=>{
+  state = shuffle(state);
+  render();
+});
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+  state.forEach(v=>v.mark=null);
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
